@@ -107,8 +107,8 @@ button.blk-h{background:none;border:0;padding:0;margin:0;width:100%;cursor:point
 .openinfo summary{cursor:pointer;color:var(--accent);min-height:46px;display:flex;align-items:center}
 .openinfo p{color:var(--muted);max-width:70ch;padding-bottom:10px}
 @media (min-width:820px){#weekBtn{display:inline-flex;align-items:center}.days:not(.week) .day{grid-template-columns:repeat(3,minmax(0,1fr))}.days:not(.week) .day>.day-h,.days:not(.week) .day>.openinfo{grid-column:1/-1}}
-.days.week{grid-template-columns:repeat(7,minmax(138px,1fr));grid-template-rows:repeat(5,auto);gap:0 18px;overflow-x:auto;font-size:.9rem;padding-bottom:6px}
-.days.week .day{grid-row:1/span 5;grid-template-rows:subgrid}
+.days.week{grid-template-columns:repeat(7,minmax(138px,1fr));grid-template-rows:repeat(4,auto);gap:0 18px;overflow-x:auto;font-size:.9rem;padding-bottom:6px}
+.days.week .day{grid-row:1/span 4;grid-template-rows:subgrid}
 .days.week .day-h h2{font-size:1rem}
 .days.week .day.is-sel .day-h h2{color:var(--accent)}
 .days.week .sub{font-size:.86rem}
@@ -537,7 +537,6 @@ details.more ul{display:grid;gap:4px;padding:2px 0 10px;font-size:.9rem}
         }
         add(art, sec);
       });
-      add(art, d.open ? h('details', { class: 'openinfo' }, h('summary', { text: 'Ouvert ou fermé ce jour-là' }), h('p', { text: d.open })) : h('div', { class: 'openinfo' }));
       add(days, art);
     });
     $('#optsLabel').textContent = 'Autres choix (' + D.nOpts + ')';
