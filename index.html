@@ -1050,7 +1050,7 @@ details.more ul{display:grid;gap:4px;padding:2px 0 10px;font-size:.9rem}
     catch (e) { dbState = 'err'; updateWriteUI(); return; }
     var timer = setTimeout(function () { if (dbState === 'wait') { dbState = 'err'; updateWriteUI(); } }, 15000);
     sha256(me.key).then(function (hh) { me.hash = hh; }).then(refreshAll).then(function () {
-      clearTimeout(timer); dbState = 'ok'; updateWriteUI(); recount();
+      clearTimeout(timer); dbState = 'ok'; updateWriteUI(); renderBoard(); renderPhotos(); renderNotes(); recount();
     }, function () { clearTimeout(timer); dbState = 'err'; updateWriteUI(); });
     var wait = {};
     try {
@@ -1062,7 +1062,7 @@ details.more ul{display:grid;gap:4px;padding:2px 0 10px;font-size:.9rem}
     } catch (e) {}
     setInterval(function () {
       if (doc.hidden || dbState === 'none') return;
-      refreshAll().then(function () { if (dbState !== 'ok') { dbState = 'ok'; updateWriteUI(); } }, function () {});
+      refreshAll().then(function () { if (dbState !== 'ok') { dbState = 'ok'; updateWriteUI(); renderBoard(); renderPhotos(); renderNotes(); recount(); } }, function () {});
     }, 20000);
   }
 
