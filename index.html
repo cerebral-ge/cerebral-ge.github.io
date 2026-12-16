@@ -217,7 +217,7 @@ details.more ul{display:grid;gap:4px;padding:2px 0 10px;font-size:.9rem}
     <span class="bd-zoom"><button type="button" class="ghost" id="bdOut" aria-label="Dézoomer">−</button><button type="button" class="ghost" id="bdFit">Tout voir</button><button type="button" class="ghost" id="bdIn" aria-label="Zoomer">+</button></span>
   </div>
   <div class="bd-wrap" id="bdWrap" hidden><div class="bd-size" id="bdSize"><div class="bd" id="bd"></div></div></div>
-  <p class="small" id="bdHelp" hidden>Une zone par jour. Glisse un post-it pour le déplacer, touche-le pour le lire, l'aimer ou le changer de jour. Glisse le fond pour te promener. Chacun peut modifier ou supprimer ses propres post-it.</p>
+  <p class="small" id="bdHelp" hidden>Une zone par jour. Double-clique sur le fond pour ajouter un post-it. Glisse un post-it pour le déplacer, touche-le pour le lire, l'aimer ou le changer de jour. Glisse le fond pour te promener. Chacun peut modifier ou supprimer ses propres post-it.</p>
 </section>
 
 <style>
@@ -826,10 +826,23 @@ details.more ul{display:grid;gap:4px;padding:2px 0 10px;font-size:.9rem}
     $('#bdFit').addEventListener('click', function () { setZoom(Math.max(0.14, Math.min(bdWrap.clientWidth / BW, bdWrap.clientHeight / BH)), false); bdWrap.scrollLeft = 0; bdWrap.scrollTop = 0; });
     $('#nsClose').addEventListener('click', closeNote);
     $('#nsBg').addEventListener('click', closeNote);
-    bd.addEventListener('dblclick', function (ev) {
-      if ((ev.target.closest && ev.target.closest('.pn')) || me.canWrite === false) return;
+    function addAt(cx, cy) {
+      if (!$('#ns').hidden || me.canWrite === false) return;
       var r = bd.getBoundingClientRect();
-      openNote(null, { x: (ev.clientX - r.left) / zoom - NW / 2, y: (ev.clientY - r.top) / zoom - 40 });
+      openNote(null, { x: (cx - r.left) / zoom - NW / 2, y: (cy - r.top) / zoom - 40 });
+    }
+    bd.addEventListener('dblclick', function (ev) {
+      if (ev.target.closest && ev.target.closest('.pn')) return;
+      addAt(ev.clientX, ev.clientY);
+    });
+    var lastTap = null;
+    bd.addEventListener('pointerup', function (ev) {
+      if (ev.pointerType === 'mouse' || (ev.target.closest && ev.target.closest('.pn'))) { lastTap = null; return; }
+      var now = Date.now();
+      if (lastTap && now - lastTap.t < 450 && Math.abs(ev.clientX - lastTap.x) < 30 && Math.abs(ev.clientY - lastTap.y) < 30) {
+        lastTap = null;
+        addAt(ev.clientX, ev.clientY);
+      } else lastTap = { t: now, x: ev.clientX, y: ev.clientY };
     });
     bdWrap.addEventListener('pointerdown', function (ev) {
       if (ev.pointerType !== 'mouse' || ev.button || ev.target === bdWrap || (ev.target.closest && ev.target.closest('.pn'))) return;
